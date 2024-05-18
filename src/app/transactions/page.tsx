@@ -29,7 +29,7 @@ export default async function TransactionsPage() {
                     alignSelf="center"
                     color="info.dark"
                 >
-                    구며 내역이 없습니다
+                    구매 내역이 없습니다
                 </Typography>
         }
     </Stack>
