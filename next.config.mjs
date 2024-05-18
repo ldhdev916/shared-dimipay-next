@@ -8,6 +8,11 @@ const nextConfig = {
                 hostname: "**"
             }
         ]
+    },
+    experimental: {
+        serverActions: {
+            allowedOrigins: ["dimipay2.ldhdev.com"]
+        }
     }
 };
 
