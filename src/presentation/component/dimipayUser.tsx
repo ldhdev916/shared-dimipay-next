@@ -22,5 +22,6 @@ export function DimipayUser({user}: { user: ScopedDimigoinProfile }) {
         >
             {user.studentId} {user.name}
         </Typography>
+
     </Stack>
 }
