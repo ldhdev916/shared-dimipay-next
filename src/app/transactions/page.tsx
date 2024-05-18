@@ -3,19 +3,22 @@ import {userService} from "@/common/di";
 import {DimipayTransaction} from "@/application/model/dimipayTransaction";
 import {groupBy, sumBy} from "lodash";
 import {DimipayUser} from "@/presentation/component/dimipayUser";
+import {getAuthenticatedUser} from "@/presentation/getAuthenticatedUser";
 
 export default async function TransactionsPage() {
+
+    const user = await getAuthenticatedUser()
 
     const transactions = (await userService().getTransactions()).toSorted((a, b) => b.createdAt.diff(a.createdAt))
 
     const grouped = Object.values(groupBy(transactions, transaction => transaction.createdAt.format("YYYY-MM-DD")))
 
     return <Stack gap={4} m={2}>
-        <DimipayUser/>
+        <DimipayUser user={user}/>
 
         {
             grouped.length > 0
-            ?
+                ?
                 grouped.map(transactions => (
                     <DimipayTransactionGroup
                         key={transactions[0].createdAt.format("YYYY-MM-DD")}

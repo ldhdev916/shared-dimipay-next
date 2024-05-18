@@ -4,15 +4,19 @@ import {Box, Link, Stack} from "@mui/material";
 import NextLink from "next/link"
 import {RemainingBalanceDisplay} from "@/presentation/component/remainingBalanceDisplay";
 import {DimipayUser} from "@/presentation/component/dimipayUser";
+import {getAuthenticatedUser} from "@/presentation/getAuthenticatedUser";
 
-export default function Home() {
+export default async function Home() {
+
+    const user = await getAuthenticatedUser()
+
     return <>
         <DimipayTemplate>
             <DimipayQR/>
         </DimipayTemplate>
 
         <Stack gap={0.4} ml={4} mt={4}>
-            <DimipayUser/>
+            <DimipayUser user={user}/>
 
             <RemainingBalanceDisplay/>
 

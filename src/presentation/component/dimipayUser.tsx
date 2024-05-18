@@ -1,9 +1,8 @@
-import {getAuthenticatedUser} from "@/presentation/getAuthenticatedUser";
 import {Stack, Typography} from "@mui/material";
 import Image from "next/image";
+import {ScopedDimigoinProfile} from "@/types/next-auth";
 
-export async function DimipayUser() {
-    const user = await getAuthenticatedUser()
+export function DimipayUser({user}: { user: ScopedDimigoinProfile }) {
 
     return <Stack gap={1} direction="row" alignItems="center">
 
