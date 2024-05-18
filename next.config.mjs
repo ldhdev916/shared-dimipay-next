@@ -11,7 +11,7 @@ const nextConfig = {
     },
     experimental: {
         serverActions: {
-            allowedOrigins: ["dimipay2.ldhdev.com"]
+            allowedOrigins: ["dimipay.ldhdev.com"]
         }
     }
 };
