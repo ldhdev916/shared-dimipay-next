@@ -16,6 +16,7 @@ export const GET = auth(async function GET(req) {
             const reader = response.body!.getReader()
 
             req.signal.addEventListener("abort", () => {
+                console.log("ABORT")
                 reader.cancel()
                 controller.close()
             })
