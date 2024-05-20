@@ -1,11 +1,14 @@
 {
   "applinks": {
-    "apps": [],
     "details": [
       {
-        "appID": "A3NQ6C47D2.com.ldhdev.sharedDimipay",
-        "paths": [
-          "/api/auth/callback/*"
+        "appIDs": [
+          "A3NQ6C47D2.com.ldhdev.sharedDimipay"
+        ],
+        "components": [
+          {
+            "/": "/api/auth/callback/*"
+          }
         ]
       }
     ]
