@@ -9,7 +9,12 @@ export const GET = auth(async function GET(req) {
         await signIn("dimigoin")
     }
 
-    const response = await serverFetch("/payment")
+    const abortController = new AbortController()
+    const abortSignal = abortController.signal
+
+    const response = await serverFetch("/payment", {
+        signal: abortSignal
+    })
 
     const stream = new ReadableStream({
         async start(controller) {
@@ -18,6 +23,7 @@ export const GET = auth(async function GET(req) {
             req.signal.addEventListener("abort", () => {
                 console.log("ABORT")
                 reader.cancel()
+                abortController.abort()
                 controller.close()
             })
 
