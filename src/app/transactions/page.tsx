@@ -11,8 +11,6 @@ import {
 
 export default async function TransactionsPage() {
 
-    await new Promise(resolve => setTimeout(resolve, 3000))
-
     const user = await getAuthenticatedUser()
 
     const transactions = (await userService().getTransactions()).toSorted((a, b) => b.createdAt.diff(a.createdAt))
