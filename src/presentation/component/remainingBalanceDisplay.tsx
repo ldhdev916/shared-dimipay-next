@@ -4,6 +4,8 @@ import {Typography} from "@mui/material";
 import {useSuspenseQuery} from "@tanstack/react-query";
 import {actionGetRemainingBalance} from "@/presentation/actions";
 import {userService} from "@/common/di";
+import {animated, useSpring} from "@react-spring/web";
+import {useState} from "react";
 
 export function RemainingBalanceDisplay() {
     const {data} = useSuspenseQuery({
@@ -19,10 +21,20 @@ export function RemainingBalanceDisplay() {
         }
     })
 
+    const [initialBalance] = useState(data)
+
+    const props = useSpring({
+        from: {balance: initialBalance},
+        to: {balance: data},
+        config: {duration: 1000}
+    })
+
     return <Typography>
         남은 잔액:&nbsp;
         <Typography component="span" fontWeight="500" color="success.light">
-            {data.toLocaleString()}
+            <animated.span>
+                {props.balance.to((balance: number) => Math.floor(balance).toLocaleString())}
+            </animated.span>
         </Typography>
         원
     </Typography>
