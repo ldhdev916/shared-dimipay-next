@@ -1,4 +1,4 @@
-import {Stack, Typography} from "@mui/material";
+import {Link, Stack, Typography} from "@mui/material";
 import {headers} from "next/headers";
 import androidLogin from "@/../public/android/login.jpeg"
 import iosLogin from "@/../public/ios/login.png"
@@ -12,6 +12,7 @@ import androidMain from "@/../public/android/main.jpeg"
 import iosMain from "@/../public/ios/main.png"
 import Image from "next/image";
 import {ReactNode} from "react";
+import NextLink from "next/link";
 
 const IMAGE_WIDTH = 250
 
@@ -104,6 +105,18 @@ export default function Help() {
             <br/>
             위 사진과 같이 QR코드를 사용할 수 있습니다
         </DefaultTypography>
+
+        <DefaultTypography>
+            이 페이지는 앱 실행 최초 1회만 표시 됩니다
+        </DefaultTypography>
+
+        <Link
+            component={NextLink}
+            href="/"
+            color="secondary"
+        >
+            메인 페이지 바로가기
+        </Link>
     </Stack>
 }
 
