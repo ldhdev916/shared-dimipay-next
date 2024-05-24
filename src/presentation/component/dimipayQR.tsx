@@ -2,7 +2,7 @@
 
 import {ComponentType, ReactNode, useEffect, useState} from "react";
 import {DimipayLoadingSkeleton} from "@/presentation/component/dimipayLoadingSkeleton";
-import {Stack, SvgIconProps, Typography} from "@mui/material";
+import {Box, Stack, SvgIconProps, Typography} from "@mui/material";
 import {DimipayPaymentMessage, DimipayPaymentMessageType} from "@/application/model/dimipayPaymentMessage";
 import QRCode from "react-qr-code"
 import {QR_CODE_SIZE} from "@/common/consts";
@@ -10,6 +10,7 @@ import {dimipayService} from "@/common/di";
 import {Block, Cancel, CheckCircle, CreditCardOff, HourglassEmpty} from "@mui/icons-material";
 import {SvgIconOwnProps} from "@mui/material/SvgIcon/SvgIcon";
 import {useQueryClient} from "@tanstack/react-query";
+import {animated, useSpring} from "@react-spring/web";
 
 export function DimipayQR() {
 
@@ -29,7 +30,7 @@ export function DimipayQR() {
                 }).then()
             }
         })
-    }, []);
+    }, [queryClient]);
 
     switch (message.type) {
         case DimipayPaymentMessageType.PING:
@@ -53,7 +54,7 @@ export function DimipayQR() {
 
         case DimipayPaymentMessageType.PROCESSING:
             return <StatusMessage
-                IconComponent={HourglassEmpty}
+                icon={<AnimatedHourglass/>}
                 color="primary"
                 titleColor="primary.dark"
                 title="결제 중입니다"
@@ -79,22 +80,56 @@ export function DimipayQR() {
     }
 }
 
-function StatusMessage({IconComponent, color, title, titleColor, message}: {
+function AnimatedHourglass() {
+
+    const styles = useSpring({
+        loop: true,
+        to: [
+            {transform: 'rotate(180deg)', delay: 600},
+            {transform: 'rotate(360deg)', delay: 600},
+        ],
+        from: {transform: 'rotate(0deg)'},
+        config: {duration: 350},
+    });
+
+    return <animated.div style={styles}>
+
+        <StyledIcon
+            IconComponent={HourglassEmpty}
+            color="primary"
+        />
+    </animated.div>
+}
+
+function StyledIcon({IconComponent, color}: {
     IconComponent: ComponentType<SvgIconProps>,
+    color: SvgIconOwnProps["color"]
+}) {
+    return <IconComponent
+        color={color}
+        sx={{
+            fontSize: 100,
+        }}
+    />
+
+}
+
+function StatusMessage({icon, IconComponent, color, title, titleColor, message}: {
+    icon?: ReactNode,
+    IconComponent?: ComponentType<SvgIconProps>,
     color: SvgIconOwnProps["color"],
     title: ReactNode,
     titleColor?: string,
     message?: ReactNode
 }) {
     return <Stack alignItems="center">
-
-        <IconComponent
-            color={color}
-            sx={{
-                fontSize: 100,
-                mb: 1
-            }}
-        />
+        <Box mb={1}>
+            {
+                icon ?? (
+                    IconComponent && <StyledIcon IconComponent={IconComponent} color={color}/>
+                )
+            }
+        </Box>
 
         <Typography fontWeight="bold" fontSize={24} color={titleColor ?? color}>
             {title}
