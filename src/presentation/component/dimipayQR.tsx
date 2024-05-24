@@ -7,7 +7,7 @@ import {DimipayPaymentMessage, DimipayPaymentMessageType} from "@/application/mo
 import QRCode from "react-qr-code"
 import {QR_CODE_SIZE} from "@/common/consts";
 import {dimipayService} from "@/common/di";
-import {Block, Cancel, CheckCircle, CreditCardOff} from "@mui/icons-material";
+import {Block, Cancel, CheckCircle, CreditCardOff, HourglassEmpty} from "@mui/icons-material";
 import {SvgIconOwnProps} from "@mui/material/SvgIcon/SvgIcon";
 import {useQueryClient} from "@tanstack/react-query";
 
@@ -50,6 +50,16 @@ export function DimipayQR() {
                 title={`${message.studentId} ${message.name}님이 사용 중입니다`}
                 message="잠시 후 다시 시도 해주세요"
             />
+
+        case DimipayPaymentMessageType.PROCESSING:
+            return <StatusMessage
+                IconComponent={HourglassEmpty}
+                color="primary"
+                titleColor="primary.dark"
+                title="결제 중입니다"
+                message="잠시만 기다려주세요"
+            />
+
         case DimipayPaymentMessageType.COMPLETE:
 
             if (message.result) {

@@ -3,6 +3,7 @@ export enum DimipayPaymentMessageType {
     QR_CODE,
     BLOCKED,
     IN_USE,
+    PROCESSING,
     COMPLETE
 }
 
@@ -24,6 +25,10 @@ export type DimipayPaymentMessage = Readonly<
         type: DimipayPaymentMessageType.IN_USE,
         studentId: string,
         name: string
+    }
+    |
+    {
+        type: DimipayPaymentMessageType.PROCESSING
     }
     |
     {
