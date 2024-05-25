@@ -2,30 +2,66 @@ import NextAuth from "next-auth";
 import {ScopedDimigoinProfile} from "@/types/next-auth";
 import {userService} from "@/common/di";
 import Dimigoin from "dimigoin-provider";
+import Credentials from "next-auth/providers/credentials"
+import {z} from "zod";
+
+const credentialsSchema = z.object({
+    username: z.string().min(1),
+    password: z.string().min(1)
+})
+
+const appleTestUsername = process.env.APPLE_TEST_USERNAME
+const appleTestPassword = process.env.APPLE_TEST_PASSWORD
 
 export const {handlers, auth, signIn} = NextAuth({
-    providers: [Dimigoin],
-    callbacks: {
-        async signIn({profile}) {
-            const {id, studentId, name} = profile as ScopedDimigoinProfile
+    providers: [
+        Dimigoin,
+        Credentials({
+            async authorize(credentials) {
+                try {
 
-            try {
-                await userService().login(id, studentId, name)
+                    const {username, password} = credentialsSchema.parse(credentials)
 
-                return true
-            } catch (e) {
-                return false
+                    if (username != appleTestUsername && password != appleTestPassword) {
+                        return null
+                    }
+
+                    return {}
+                } catch (e) {
+                    return null
+                }
             }
+        })
+    ],
+    pages: {
+        signIn: "/login"
+    },
+    callbacks: {
+        async signIn({profile, credentials}) {
+            if (profile) {
+                try {
+                    await userService().login(profile as ScopedDimigoinProfile)
+
+                    return true
+                } catch (e) {
+                    return false
+                }
+            }
+
+            return !!credentials
         },
-        jwt({token, profile}) {
+        async jwt({token, profile,}) {
             if (profile) {
                 return {
                     ...token,
                     profile: profile as ScopedDimigoinProfile
                 }
+            } else {
+                return {
+                    ...token,
+                    profile: await userService().getAppleTestUser()
+                }
             }
-
-            return token
         },
         session({session, token}) {
 

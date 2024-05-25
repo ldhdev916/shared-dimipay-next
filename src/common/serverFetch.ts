@@ -7,18 +7,19 @@ export const serverFetch = returnFetch({
     interceptors: {
         async request(args) {
 
-            const session = await auth()
+            const init = args[1] || {}
+            const headers = new Headers(init.headers)
 
-            if (session) {
+            if (!headers.has(USER_ID_HEADER)) {
+                const session = await auth()
 
-                const init = args[1] || {}
+                if (session) {
+                    headers.set(USER_ID_HEADER, session.user.id)
 
-                const headers = new Headers(init.headers)
-                headers.set(USER_ID_HEADER, session.user.id)
+                    init.headers = headers
 
-                init.headers = headers
-
-                args[1] = init
+                    args[1] = init
+                }
             }
 
             return args

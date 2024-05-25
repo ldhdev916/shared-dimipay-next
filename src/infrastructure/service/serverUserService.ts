@@ -4,17 +4,19 @@ import {serverFetch} from "@/common/serverFetch";
 import {DimipayTransaction} from "@/application/model/dimipayTransaction";
 import {ReplaceDayjsWithString} from "@/common/types";
 import dayjs from "dayjs";
+import {ScopedDimigoinProfile} from "@/types/next-auth";
+import {USER_ID_HEADER} from "@/common/consts";
 
 @singleton()
 export class ServerUserService implements UserService {
 
-    async login(id: string, studentId: string, name: string): Promise<void> {
+    async login(profile: ScopedDimigoinProfile): Promise<void> {
         const response = await serverFetch("/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({id, studentId, name})
+            body: JSON.stringify(profile)
         })
 
         if (!response.ok) {
@@ -42,5 +44,18 @@ export class ServerUserService implements UserService {
             totalAmount: transaction.totalAmount,
             products: transaction.products
         }))
+    }
+
+    async getAppleTestUser(): Promise<ScopedDimigoinProfile> {
+
+        const headers = new Headers()
+        headers.set(USER_ID_HEADER, "")
+
+        const response = await serverFetch("/apple", {
+            cache: "no-store",
+            headers
+        })
+
+        return await response.json()
     }
 }
