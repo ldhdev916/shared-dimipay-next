@@ -13,10 +13,13 @@ import iosMain from "@/../public/ios/main.png"
 import Image from "next/image";
 import {ReactNode} from "react";
 import NextLink from "next/link";
+import {redirectIfAuthenticated} from "@/presentation/redirectIfAuthenticated";
 
 const IMAGE_WIDTH = 250
 
-export default function Help() {
+export default async function Help() {
+
+    await redirectIfAuthenticated()
 
     const userAgent = headers().get("user-agent") || ""
 
