@@ -26,7 +26,9 @@ export const {handlers, auth, signIn} = NextAuth({
                         return null
                     }
 
-                    return {}
+                    return {
+                        name: "apple"
+                    }
                 } catch (e) {
                     return null
                 }
@@ -50,18 +52,20 @@ export const {handlers, auth, signIn} = NextAuth({
 
             return !!credentials
         },
-        async jwt({token, profile,}) {
+        async jwt({token, profile}) {
             if (profile) {
                 return {
                     ...token,
                     profile: profile as ScopedDimigoinProfile
                 }
-            } else {
+            } else if (token.name == "apple") {
                 return {
                     ...token,
                     profile: await userService().getAppleTestUser()
                 }
             }
+
+            return token
         },
         session({session, token}) {
 
