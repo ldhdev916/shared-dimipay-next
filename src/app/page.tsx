@@ -12,7 +12,7 @@ export default async function Home() {
 
     return <>
         <DimipayTemplate>
-            <DimipayQR/>
+            <DimipayQR user={user}/>
         </DimipayTemplate>
 
         <Stack gap={0.4} ml={4} mt={4}>

@@ -11,8 +11,9 @@ import {Block, Cancel, CheckCircle, CreditCardOff, HourglassEmpty} from "@mui/ic
 import {SvgIconOwnProps} from "@mui/material/SvgIcon/SvgIcon";
 import {useQueryClient} from "@tanstack/react-query";
 import {animated, useSpring} from "@react-spring/web";
+import {ScopedDimigoinProfile} from "@/types/next-auth";
 
-export function DimipayQR() {
+export function DimipayQR({user}: { user: ScopedDimigoinProfile }) {
 
     const queryClient = useQueryClient()
 
@@ -48,8 +49,8 @@ export function DimipayQR() {
             return <StatusMessage
                 IconComponent={Block}
                 color="error"
-                title={`${message.studentId} ${message.name}님이 사용 중입니다`}
-                message="잠시 후 다시 시도 해주세요"
+                title={message.studentId == user.studentId ? "이전 결제가 아직 진행 중 입니다" : `${message.studentId} ${message.name}님이 사용 중입니다`}
+                message={message.studentId == user.studentId ? "몇 초 후 다시 시도 해주세요" : "잠시 후 다시 시도 해주세요"}
             />
 
         case DimipayPaymentMessageType.PROCESSING:
