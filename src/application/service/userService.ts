@@ -8,5 +8,5 @@ export interface UserService {
 
     getTransactions(): Promise<DimipayTransaction[]>
 
-    getAppleTestUser(): Promise<ScopedDimigoinProfile>
+    getAppTestUser(): Promise<ScopedDimigoinProfile>
 }

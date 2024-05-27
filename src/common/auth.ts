@@ -10,8 +10,10 @@ const credentialsSchema = z.object({
     password: z.string().min(1)
 })
 
-const appleTestUsername = process.env.APPLE_TEST_USERNAME
-const appleTestPassword = process.env.APPLE_TEST_PASSWORD
+const appTestUsername = process.env.APP_TEST_USERNAME
+const appTestPassword = process.env.APP_TEST_PASSWORD
+
+const stubUsername = "apptest"
 
 export const {handlers, auth, signIn} = NextAuth({
     providers: [
@@ -22,12 +24,12 @@ export const {handlers, auth, signIn} = NextAuth({
 
                     const {username, password} = credentialsSchema.parse(credentials)
 
-                    if (username != appleTestUsername && password != appleTestPassword) {
+                    if (username != appTestUsername && password != appTestPassword) {
                         return null
                     }
 
                     return {
-                        name: "apple"
+                        name: stubUsername
                     }
                 } catch (e) {
                     return null
@@ -58,10 +60,10 @@ export const {handlers, auth, signIn} = NextAuth({
                     ...token,
                     profile: profile as ScopedDimigoinProfile
                 }
-            } else if (token.name == "apple") {
+            } else if (token.name == stubUsername) {
                 return {
                     ...token,
-                    profile: await userService().getAppleTestUser()
+                    profile: await userService().getAppTestUser()
                 }
             }
 

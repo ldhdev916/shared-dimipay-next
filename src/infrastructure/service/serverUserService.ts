@@ -46,12 +46,12 @@ export class ServerUserService implements UserService {
         }))
     }
 
-    async getAppleTestUser(): Promise<ScopedDimigoinProfile> {
+    async getAppTestUser(): Promise<ScopedDimigoinProfile> {
 
         const headers = new Headers()
         headers.set(USER_ID_HEADER, "")
 
-        const response = await serverFetch("/apple", {
+        const response = await serverFetch("/apptest", {
             cache: "no-store",
             headers
         })

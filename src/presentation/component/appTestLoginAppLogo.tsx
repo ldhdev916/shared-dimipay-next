@@ -5,12 +5,12 @@ import Image from "next/image";
 import {useLongPress} from "use-long-press";
 import {useRouter} from "next/navigation";
 
-export function AppleLoginAppLogo() {
+export function AppTestLoginAppLogo() {
 
     const router = useRouter()
 
     const bind = useLongPress(
-        () => router.push("/appledangeroushiddenlogin"),
+        () => router.push("/apptestdangeroushiddenlogin"),
         {
             threshold: 3000
         }

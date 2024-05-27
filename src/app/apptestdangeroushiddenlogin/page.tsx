@@ -2,13 +2,13 @@ import {Button, Stack, TextField, Typography} from "@mui/material";
 import {signIn} from "@/common/auth";
 import {redirectIfAuthenticated} from "@/presentation/redirectIfAuthenticated";
 
-export default async function AppleLogin() {
+export default async function AppTestLogin() {
 
     await redirectIfAuthenticated()
 
     return <Stack gap={4}>
         <Typography fontSize={28} color="warning.main" fontWeight="bold">
-            WARNING THIS IS A LOGIN PAGE ONLY FOR APPLE APP TESTING PURPOSE
+            WARNING THIS IS A LOGIN PAGE ONLY FOR APP TESTING PURPOSE
         </Typography>
 
         <form
