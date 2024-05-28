@@ -110,6 +110,12 @@ export default async function Help() {
         </DefaultTypography>
 
         <DefaultTypography>
+            제 카드로 결제 되는 것이기 때문에
+            <br/>
+            포스기에 제 이름이 표시됩니다
+        </DefaultTypography>
+
+        <DefaultTypography>
             이 페이지는 앱 실행 최초 1회만 표시 됩니다
         </DefaultTypography>
 
