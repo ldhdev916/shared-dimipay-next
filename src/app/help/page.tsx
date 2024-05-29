@@ -120,6 +120,7 @@ export default async function Help() {
         </DefaultTypography>
 
         <Link
+            alignSelf="flex-start"
             component={NextLink}
             href="/"
             color="secondary"
