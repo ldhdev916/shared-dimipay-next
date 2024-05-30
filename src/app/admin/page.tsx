@@ -37,7 +37,7 @@ function UserManagement({user, paymentMethods}: {
     paymentMethods: PaymentMethodDto[]
 }) {
     return <form action={actionUpdateUser}>
-        <Stack gap={1.6}>
+        <Stack gap={1.6} alignItems="flex-start">
             <DimipayUser user={user}/>
 
             <TextField
@@ -45,9 +45,6 @@ function UserManagement({user, paymentMethods}: {
                 type="number"
                 label="잔액"
                 defaultValue={user.remainingBalance}
-                sx={{
-                    alignSelf: "flex-start"
-                }}
             />
 
             <FormControl>
@@ -57,9 +54,6 @@ function UserManagement({user, paymentMethods}: {
                 <Select
                     defaultValue={user.paymentId}
                     name="paymentId"
-                    sx={{
-                        alignSelf: "flex-start"
-                    }}
                 >
 
                     {
@@ -74,9 +68,6 @@ function UserManagement({user, paymentMethods}: {
             <Button
                 type="submit"
                 variant="outlined"
-                sx={{
-                    alignSelf: "start"
-                }}
             >
                 업데이트
             </Button>
