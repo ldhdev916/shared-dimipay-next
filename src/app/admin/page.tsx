@@ -1,4 +1,4 @@
-import {Box, Button, MenuItem, Select, Stack, TextField, Typography} from "@mui/material";
+import {Box, Button, FormControl, InputLabel, MenuItem, Select, Stack, TextField, Typography} from "@mui/material";
 import {adminService} from "@/common/di";
 import {getAuthenticatedUser} from "@/presentation/getAuthenticatedUser";
 import {DimipayUser} from "@/presentation/component/dimipayUser";
@@ -20,7 +20,7 @@ export default async function Admin() {
     ])
 
     return <Stack gap={3} ml={4} mt={4}>
-        <Box mb={4}>
+        <Box mb={3}>
             <DimipayUser user={user}/>
         </Box>
 
@@ -37,7 +37,7 @@ function UserManagement({user, paymentMethods}: {
     paymentMethods: PaymentMethodDto[]
 }) {
     return <form action={actionUpdateUser}>
-        <Stack gap={1.6} direction="row">
+        <Stack gap={1.6}>
             <DimipayUser user={user}/>
 
             <TextField
@@ -45,26 +45,37 @@ function UserManagement({user, paymentMethods}: {
                 type="number"
                 label="잔액"
                 defaultValue={user.remainingBalance}
+                sx={{
+                    alignSelf: "flex-start"
+                }}
             />
 
-            <Select
-                defaultValue={user.paymentId}
-                name="paymentId"
-            >
+            <FormControl>
 
-                {
-                    paymentMethods.map(({id, name}) => (
-                        <MenuItem key={id} value={id}>{name}</MenuItem>
-                    ))
-                }
+                <InputLabel>결제 카드</InputLabel>
 
-            </Select>
+                <Select
+                    defaultValue={user.paymentId}
+                    name="paymentId"
+                    sx={{
+                        alignSelf: "flex-start"
+                    }}
+                >
+
+                    {
+                        paymentMethods.map(({id, name}) => (
+                            <MenuItem key={id} value={id}>{name}</MenuItem>
+                        ))
+                    }
+
+                </Select>
+            </FormControl>
 
             <Button
                 type="submit"
                 variant="outlined"
                 sx={{
-                    alignSelf: "center"
+                    alignSelf: "start"
                 }}
             >
                 업데이트
