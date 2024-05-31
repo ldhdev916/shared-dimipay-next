@@ -19,7 +19,7 @@ export default async function Admin() {
         adminService().getPaymentMethods()
     ])
 
-    return <Stack gap={3} ml={4} mt={4}>
+    return <Stack gap={3} m={2}>
         <Box mb={3}>
             <DimipayUser user={user}/>
         </Box>
