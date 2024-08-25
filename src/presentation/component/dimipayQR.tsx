@@ -1,17 +1,16 @@
 "use client"
 
 import {ComponentType, ReactNode, useEffect, useState} from "react";
-import {DimipayLoadingSkeleton} from "@/presentation/component/dimipayLoadingSkeleton";
-import {Box, Stack, SvgIconProps, Typography} from "@mui/material";
+import {Box, Skeleton, Stack, SvgIconProps, Typography} from "@mui/material";
 import {DimipayPaymentMessage, DimipayPaymentMessageType} from "@/application/model/dimipayPaymentMessage";
 import QRCode from "react-qr-code"
 import {QR_CODE_SIZE} from "@/common/consts";
 import {dimipayService} from "@/common/di";
-import {Block, Cancel, CheckCircle, CreditCardOff, HourglassEmpty} from "@mui/icons-material";
+import {Block, Cancel, CheckCircle, CreditCardOff} from "@mui/icons-material";
 import {SvgIconOwnProps} from "@mui/material/SvgIcon/SvgIcon";
 import {useQueryClient} from "@tanstack/react-query";
-import {animated, useSpring} from "@react-spring/web";
 import {ScopedDimigoinProfile} from "@/types/next-auth";
+import {ColorScheme} from "@/common/colorScheme";
 
 export function DimipayQR({user}: { user: ScopedDimigoinProfile }) {
 
@@ -35,9 +34,30 @@ export function DimipayQR({user}: { user: ScopedDimigoinProfile }) {
 
     switch (message.type) {
         case DimipayPaymentMessageType.PING:
-            return <DimipayLoadingSkeleton/>
-        case DimipayPaymentMessageType.QR_CODE:
-            return <QRCode value={message.code} size={QR_CODE_SIZE}/>
+            return <Skeleton
+                variant="rounded"
+                sx={{
+                    width: "100%",
+                    aspectRatio: "1.5/1",
+                    height: "auto",
+                    border: `1px solid ${ColorScheme.gray400}`,
+                    bgcolor: ColorScheme.gray300
+                }}
+            />
+        case DimipayPaymentMessageType.PAYMENT_TOKEN:
+            return <Stack
+                sx={{
+                    width: "100%",
+                    aspectRatio: "1.5/1",
+                    border: `1px solid ${ColorScheme.gray400}`,
+                    bgcolor: "white",
+                    borderRadius: 2
+                }}
+                alignItems="center"
+                justifyContent="center"
+            >
+                <QRCode value={message.token} size={QR_CODE_SIZE}/>
+            </Stack>
         case DimipayPaymentMessageType.BLOCKED:
             return <StatusMessage
                 IconComponent={CreditCardOff}
@@ -51,15 +71,6 @@ export function DimipayQR({user}: { user: ScopedDimigoinProfile }) {
                 color="error"
                 title={message.studentId == user.studentId ? "이전 결제가 아직 진행 중 입니다" : `${message.studentId} ${message.name}님이 사용 중입니다`}
                 message={message.studentId == user.studentId ? "몇 초 후 다시 시도 해주세요" : "잠시 후 다시 시도 해주세요"}
-            />
-
-        case DimipayPaymentMessageType.PROCESSING:
-            return <StatusMessage
-                icon={<AnimatedHourglass/>}
-                color="primary"
-                titleColor="primary.dark"
-                title="결제 중입니다"
-                message="잠시만 기다려주세요"
             />
 
         case DimipayPaymentMessageType.COMPLETE:
@@ -81,27 +92,6 @@ export function DimipayQR({user}: { user: ScopedDimigoinProfile }) {
     }
 }
 
-function AnimatedHourglass() {
-
-    const styles = useSpring({
-        loop: true,
-        to: [
-            {transform: 'rotate(180deg)', delay: 600},
-            {transform: 'rotate(360deg)', delay: 600},
-        ],
-        from: {transform: 'rotate(0deg)'},
-        config: {duration: 350},
-    });
-
-    return <animated.div style={styles}>
-
-        <StyledIcon
-            IconComponent={HourglassEmpty}
-            color="primary"
-        />
-    </animated.div>
-}
-
 function StyledIcon({IconComponent, color}: {
     IconComponent: ComponentType<SvgIconProps>,
     color: SvgIconOwnProps["color"]
@@ -109,7 +99,7 @@ function StyledIcon({IconComponent, color}: {
     return <IconComponent
         color={color}
         sx={{
-            fontSize: 100,
+            fontSize: 80,
         }}
     />
 

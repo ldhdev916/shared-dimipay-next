@@ -6,6 +6,7 @@ import {ReplaceDayjsWithString} from "@/common/types";
 import dayjs from "dayjs";
 import {ScopedDimigoinProfile} from "@/types/next-auth";
 import {USER_ID_HEADER} from "@/common/consts";
+import {PaymentMethodDto} from "@/presentation/model/paymentMethodDto";
 
 @singleton()
 export class ServerUserService implements UserService {
@@ -44,6 +45,14 @@ export class ServerUserService implements UserService {
             totalAmount: transaction.totalAmount,
             products: transaction.products
         }))
+    }
+
+    async getPaymentMethod(): Promise<PaymentMethodDto> {
+        const response = await serverFetch("/method", {
+            cache: "no-store"
+        })
+
+        return response.json()
     }
 
     async getAppTestUser(): Promise<ScopedDimigoinProfile> {

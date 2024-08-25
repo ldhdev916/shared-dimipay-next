@@ -1,4 +1,5 @@
 export type PaymentMethodDto = Readonly<{
     id: string,
-    name: string
+    name: string,
+    cardCode: string
 }>

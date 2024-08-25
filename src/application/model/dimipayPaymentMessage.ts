@@ -1,9 +1,8 @@
 export enum DimipayPaymentMessageType {
     PING = -1,
-    QR_CODE,
+    PAYMENT_TOKEN,
     BLOCKED,
     IN_USE,
-    PROCESSING,
     COMPLETE
 }
 
@@ -13,8 +12,8 @@ export type DimipayPaymentMessage = Readonly<
     }
     |
     {
-        type: DimipayPaymentMessageType.QR_CODE,
-        code: string
+        type: DimipayPaymentMessageType.PAYMENT_TOKEN,
+        token: string
     }
     |
     {
@@ -25,10 +24,6 @@ export type DimipayPaymentMessage = Readonly<
         type: DimipayPaymentMessageType.IN_USE,
         studentId: string,
         name: string
-    }
-    |
-    {
-        type: DimipayPaymentMessageType.PROCESSING
     }
     |
     {
