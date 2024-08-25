@@ -6,6 +6,7 @@ import {actionGetRemainingBalance} from "@/presentation/actions";
 import {userService} from "@/common/di";
 import {animated, useSpring} from "@react-spring/web";
 import {useState} from "react";
+import {ColorScheme} from "@/common/colorScheme";
 
 export function RemainingBalanceDisplay() {
     const {data} = useSuspenseQuery({
@@ -29,9 +30,9 @@ export function RemainingBalanceDisplay() {
         config: {duration: 1000}
     })
 
-    return <Typography>
+    return <Typography color={ColorScheme.gray900} fontWeight="600" fontSize={14}>
         남은 잔액:&nbsp;
-        <Typography component="span" fontWeight="500" color="success.light">
+        <Typography component="span" fontWeight="500" color="success.light" fontSize={14}>
             <animated.span>
                 {props.balance.to((balance: number) => Math.floor(balance).toLocaleString())}
             </animated.span>

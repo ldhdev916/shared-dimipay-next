@@ -10,12 +10,14 @@ import {DimipayContainer} from "@/presentation/component/dimipayContainer";
 import {DimipayArrowForward} from "@/presentation/component/dimipayArrowForward";
 import {getCardLogo} from "@/common/utils";
 import {DimipayQR} from "@/presentation/component/dimipayQR";
+import {RemainingBalanceDisplay} from "@/presentation/component/remainingBalanceDisplay";
+import {Suspense} from "react";
+import {DimipaySkeleton} from "@/presentation/component/dimipaySkeleton";
+import Link from "next/link"
 
 export default async function Home() {
 
     const user = await getAuthenticatedUser()
-
-    const isAdmin = await adminService().isAdmin()
 
     return <>
         <Stack m={2} gap={2}>
@@ -33,7 +35,9 @@ export default async function Home() {
 
             <UserArea user={user}/>
 
-            <PayArea user={user}/>
+            <Suspense fallback={<DimipaySkeleton/>}>
+                <PayArea user={user}/>
+            </Suspense>
 
             <ProductSuggestArea/>
         </Stack>
@@ -41,31 +45,34 @@ export default async function Home() {
 }
 
 function UserArea({user}: { user: ScopedDimigoinProfile }) {
-    return <DimipayContainer direction="row" gap={1.6}>
-        <Image
-            src={user.profileUrl}
-            alt={user.name}
-            width={38}
-            height={38}
-            style={{
-                borderRadius: "50%"
-            }}
-        />
 
-        <Stack>
-            <Typography fontWeight="600" color={ColorScheme.gray900}>
-                {user.name}
-            </Typography>
+    return <Link href="/transactions" style={{textDecoration: "none"}}>
+        <DimipayContainer direction="row" gap={1.6}>
+            <Image
+                src={user.profileUrl}
+                alt={user.name}
+                width={38}
+                height={38}
+                style={{
+                    borderRadius: "50%"
+                }}
+            />
 
-            <Typography color={ColorScheme.gray600} fontSize={12}>
-                결제 내역, 내 결제 수단 관리
-            </Typography>
-        </Stack>
+            <Stack>
+                <Typography fontWeight="600" color={ColorScheme.gray900}>
+                    {user.name}
+                </Typography>
 
-        <Box ml="auto">
-            <DimipayArrowForward/>
-        </Box>
-    </DimipayContainer>
+                <Typography color={ColorScheme.gray600} fontSize={12}>
+                    결제 내역, 내 결제 수단 관리
+                </Typography>
+            </Stack>
+
+            <Box ml="auto">
+                <DimipayArrowForward/>
+            </Box>
+        </DimipayContainer>
+    </Link>
 }
 
 async function PayArea({user}: { user: ScopedDimigoinProfile }) {
@@ -73,20 +80,24 @@ async function PayArea({user}: { user: ScopedDimigoinProfile }) {
     const paymentMethod = await userService().getPaymentMethod()
 
     return <DimipayContainer direction="column" gap={2}>
-        <Stack alignSelf="start">
-            <Typography
-                fontWeight="600"
-                color={ColorScheme.gray900}
-            >
-                결제 QR
-            </Typography>
+        <Stack width="100%" direction="row" justifyContent="space-between" alignItems="center">
+            <Stack alignSelf="start">
+                <Typography
+                    fontWeight="600"
+                    color={ColorScheme.gray900}
+                >
+                    결제 QR
+                </Typography>
 
-            <Typography
-                color={ColorScheme.gray600}
-                fontSize={12}
-            >
-                스캐너에 결제 QR을 찍어주세요
-            </Typography>
+                <Typography
+                    color={ColorScheme.gray600}
+                    fontSize={12}
+                >
+                    스캐너에 결제 QR을 찍어주세요
+                </Typography>
+            </Stack>
+
+            <RemainingBalanceDisplay/>
         </Stack>
 
         <DimipayQR user={user}/>
@@ -116,17 +127,28 @@ async function PayArea({user}: { user: ScopedDimigoinProfile }) {
     </DimipayContainer>
 }
 
-function ProductSuggestArea() {
-    return <DimipayContainer direction="row">
+async function ProductSuggestArea() {
+
+    const isAdmin = await adminService().isAdmin()
+
+    const component = <DimipayContainer direction="row">
         <Typography
             fontWeight="600"
             color={ColorScheme.gray900}
         >
-            상품 신청하기
+            {isAdmin ? "관리자 페이지" : "상품 신청하기"}
         </Typography>
 
         <Box ml="auto">
             <DimipayArrowForward/>
         </Box>
     </DimipayContainer>
+
+    if (isAdmin) {
+        return <Link href="/admin" style={{textDecoration: "none"}}>
+            {component}
+        </Link>
+    } else {
+        return component
+    }
 }

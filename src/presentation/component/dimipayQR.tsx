@@ -1,7 +1,7 @@
 "use client"
 
 import {ComponentType, ReactNode, useEffect, useState} from "react";
-import {Box, Skeleton, Stack, SvgIconProps, Typography} from "@mui/material";
+import {Box, Stack, SvgIconProps, Typography} from "@mui/material";
 import {DimipayPaymentMessage, DimipayPaymentMessageType} from "@/application/model/dimipayPaymentMessage";
 import QRCode from "react-qr-code"
 import {QR_CODE_SIZE} from "@/common/consts";
@@ -11,6 +11,7 @@ import {SvgIconOwnProps} from "@mui/material/SvgIcon/SvgIcon";
 import {useQueryClient} from "@tanstack/react-query";
 import {ScopedDimigoinProfile} from "@/types/next-auth";
 import {ColorScheme} from "@/common/colorScheme";
+import {DimipaySkeleton} from "@/presentation/component/dimipaySkeleton";
 
 export function DimipayQR({user}: { user: ScopedDimigoinProfile }) {
 
@@ -34,16 +35,7 @@ export function DimipayQR({user}: { user: ScopedDimigoinProfile }) {
 
     switch (message.type) {
         case DimipayPaymentMessageType.PING:
-            return <Skeleton
-                variant="rounded"
-                sx={{
-                    width: "100%",
-                    aspectRatio: "1.5/1",
-                    height: "auto",
-                    border: `1px solid ${ColorScheme.gray400}`,
-                    bgcolor: ColorScheme.gray300
-                }}
-            />
+            return <DimipaySkeleton/>
         case DimipayPaymentMessageType.PAYMENT_TOKEN:
             return <Stack
                 sx={{
