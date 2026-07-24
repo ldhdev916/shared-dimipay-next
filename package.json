@@ -30,7 +30,7 @@
     "react-qr-code": "^2.0.13",
     "reflect-metadata": "^0.2.2",
     "return-fetch": "^0.4.5",
-    "sharp": "^0.33.4",
+    "sharp": "^0.35.0",
     "tsyringe": "^4.8.0",
     "use-long-press": "^3.2.0",
     "zod": "^3.23.8",
